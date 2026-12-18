@@ -39,7 +39,9 @@ def score(name: str, preds: list[dict], df: pd.DataFrame, verbose: bool):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default="sample_feedback.csv")
-    ap.add_argument("--llm", action="store_true", help="also evaluate Claude")
+    ap.add_argument("--llm", action="store_true", help="also evaluate the LLM")
+    ap.add_argument("--provider", choices=["anthropic", "gemini"],
+                    help="LLM provider (default: whichever API key is set)")
     ap.add_argument("--verbose", action="store_true",
                     help="print per-class precision/recall")
     args = ap.parse_args()
@@ -55,10 +57,11 @@ def main():
 
     if args.llm:
         from classifier import classify_many
-        preds = classify_many(texts, progress_callback=lambda i, n: print(
-            f"\rClaude: {i}/{n}", end="", flush=True))
+        preds = classify_many(texts, provider=args.provider,
+            progress_callback=lambda i, n: print(
+                f"\rLLM: {i}/{n}", end="", flush=True))
         print()
-        score("Claude", preds, df, args.verbose)
+        score("LLM", preds, df, args.verbose)
 
         out = df.copy()
         for key, _ in TASKS:

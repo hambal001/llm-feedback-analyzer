@@ -18,11 +18,15 @@ st.caption("Clean, redact, and classify customer feedback by sentiment, "
 # ---------------- sidebar ----------------
 with st.sidebar:
     st.header("Settings")
-    engine = st.radio("Classifier", ["Keyword baseline", "Claude (LLM)"])
+    engine = st.radio("Classifier",
+                      ["Keyword baseline", "Claude (LLM)", "Gemini (LLM)"])
     api_key = ""
-    if engine == "Claude (LLM)":
-        api_key = st.text_input("Anthropic API key", type="password",
-                                value=os.getenv("ANTHROPIC_API_KEY", ""))
+    provider = "gemini" if engine.startswith("Gemini") else "anthropic"
+    if engine != "Keyword baseline":
+        env_name = "GEMINI_API_KEY" if provider == "gemini" else "ANTHROPIC_API_KEY"
+        label = "Gemini API key" if provider == "gemini" else "Anthropic API key"
+        api_key = st.text_input(label, type="password",
+                                value=os.getenv(env_name, ""))
         st.caption("Only PII-redacted text is sent to the API.")
     uploaded = st.file_uploader("Feedback CSV (needs a 'feedback' column)",
                                 type="csv")
@@ -61,12 +65,12 @@ if st.button("Run classification", type="primary"):
         preds = classify_many_baseline(texts)
     else:
         if not api_key:
-            st.error("Enter your Anthropic API key in the sidebar.")
+            st.error("Enter your API key in the sidebar.")
             st.stop()
         from classifier import classify_many
-        bar = st.progress(0.0, text="Classifying with Claude...")
+        bar = st.progress(0.0, text="Classifying with the LLM...")
         preds = classify_many(
-            texts, api_key=api_key,
+            texts, api_key=api_key, provider=provider,
             progress_callback=lambda i, n: bar.progress(i / n, text=f"{i}/{n}"))
         bar.empty()
     result = cleaned.copy()
