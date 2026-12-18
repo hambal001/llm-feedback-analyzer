@@ -1,0 +1,37 @@
+id,feedback,category,true_sentiment,true_topic,true_urgency
+1,"I was charged twice for my December subscription. Please refund me, my email is ade.okon@gmail.com",Billing,negative,billing,high
+2,"Love the new app design, so easy to use!",Product,positive,product_quality,low
+3,"Delivery took 9 days and nobody told me anything. Call me on 08031234567",delivery,negative,delivery,medium
+4,The app crashes every time I try to open my wallet. Can't pay anyone.,App Bug,negative,app_bug,high
+5,Customer service agent was very patient and solved my issue quickly.,Customer Service,positive,customer_service,low
+6,"Prices went up again, this is getting too expensive for students.",Pricing,negative,pricing,medium
+7,"Everything is okay, nothing special to report.",other,neutral,other,low
+8,"I was charged twice for my December subscription. Please refund me, my email is ade.okon@gmail.com",billing,negative,billing,high
+9,"Package arrived on time and well packed, thank you!",Delivery,positive,delivery,low
+10,Login fails with error 500 after the last update.,bug,negative,app_bug,high
+11,Nobody has replied to my complaint in two weeks. Very disappointing.,support,negative,customer_service,high
+12,"The fabric quality is poor, it tore after one wash.",Product Quality,negative,product_quality,medium
+13,"Great value for the price, will recommend to friends.",pricing,positive,pricing,low
+14,Why is there an extra fee on my invoice? Reach me at +234 802 555 1122.,Billing,negative,billing,medium
+15,App is a bit slow but the features are useful.,app bug,neutral,app_bug,low
+16,The support team resolved my problem within an hour. Excellent.,customer service,positive,customer_service,low
+17,I received the wrong item and the rider was rude.,Delivery,negative,delivery,medium
+18,"  Love the new app design,   so easy to use!  ",PRODUCT,positive,product_quality,low
+19,Payment failed but my account was debited. Urgent: I need my money back!,payments,negative,billing,high
+20,Could you add dark mode? It would be nice.,Feature request,neutral,product_quality,low
+21,The product works as described. Satisfied.,product,positive,product_quality,low
+22,Subscription price is fair compared to competitors.,Pricing,positive,pricing,low
+23,"The app keeps logging me out, very annoying.",App Bug,negative,app_bug,medium
+24,Call centre kept me on hold for 40 minutes. Unacceptable.,Customer Service,negative,customer_service,high
+25,"Delivery was fast, the tracking updates were helpful.",delivery,positive,delivery,low
+26,"My BVN 22334455667 was requested again, is that safe? Please explain.",other,neutral,other,medium
+27,Too expensive for what you get. Thinking of cancelling.,Pricing,negative,pricing,medium
+28,"Received my refund quickly, thanks for sorting the billing mix-up.",Billing,positive,billing,low
+29,The screen on the device cracked within a week.,Product Quality,negative,product_quality,medium
+30,ok,,neutral,other,low
+31,,other,neutral,other,low
+32,"Courier left my parcel outside in the rain, items damaged.",Delivery,negative,delivery,medium
+33,The new update fixed the crash. Thanks team!,App Bug,positive,app_bug,low
+34,Agent did not understand my issue and transferred me three times.,Customer Service,negative,customer_service,medium
+35,Nice packaging and fast shipping.,delivery,positive,delivery,low
+36,"Please send my statement to chidi_obi@yahoo.com, I can't find it in the app.",billing,neutral,billing,low
